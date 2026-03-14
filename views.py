@@ -1,16 +1,25 @@
-def generate_plan(bmi, age, gender):
-    # Logic for a young, underweight person
-    if bmi < 18.5 and age < 30:
-        diet = "High-protein, surplus calorie intake (Complex carbs, healthy fats)."
-        exercise = "Hypertrophy-focused resistance training (3-4x weekly), minimal cardio."
+from django.shortcuts import render
+from .models import HealthProfile
+
+def health_planner_view(request):
+    if request.method == "POST":
+        # Get data from the form
+        user_age = int(request.POST.get('age'))
+        user_bmi = float(request.POST.get('bmi'))
+        user_gender = request.POST.get('gender')
+
+        # Generate the plans using logic
+        diet, exercise = generate_plan(user_bmi, user_age, user_gender)
+
+        # Save to the database
+        HealthProfile.objects.create(
+            age=user_age,
+            bmi=user_bmi,
+            gender=user_gender,
+            diet_plan=diet,
+            exercise_plan=exercise
+        )
+
+        return render(request, 'result.html', {'diet': diet, 'exercise': exercise})
     
-    # Logic for an older, overweight person
-    elif bmi >= 25.0 and age > 50:
-        diet = "Caloric deficit, high fiber, low glycemic index foods."
-        exercise = "Low-impact steady-state cardio (walking/swimming) and mobility work."
-    
-    else:
-        diet = "Balanced Mediterranean-style diet."
-        exercise = "Moderate mix of cardio and strength training."
-        
-    return diet, exercise
+    return render(request, 'input_form.html')
