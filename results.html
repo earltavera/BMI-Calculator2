@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Plans</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; }
+        pre { white-space: pre-wrap; word-wrap: break-word; background: #eee; padding: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Gemini AI Generated Plans</h1>
+    
+    <div class="card">
+        <h2>Scenario 1: Young & Underweight</h2>
+        <p>BMI: {{ scenario_a.profile.bmi }}</p>
+        <pre>{{ scenario_a.plan }}</pre>
+    </div>
+
+    <div class="card">
+        <h2>Scenario 2: Older & Overweight</h2>
+        <p>BMI: {{ scenario_b.profile.bmi }}</p>
+        <pre>{{ scenario_b.plan }}</pre>
+    </div>
+</body>
+</html>
